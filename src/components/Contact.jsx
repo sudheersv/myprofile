@@ -1,8 +1,8 @@
-import { use } from "react"
+import { use, useContext } from "react"
 import { UserContext } from "./UserContext"
 
 export const Contact = () => {
-    const { user } = use(UserContext);
+    const user = useContext(UserContext);
     return (
         <section id="contact">
             <div className="container">

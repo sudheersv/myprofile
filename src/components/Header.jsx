@@ -1,20 +1,20 @@
-import { use } from "react"
+import { use, useContext } from "react"
 import { UserContext } from "./UserContext"
 
 export const Header = () => {
 
-    const { user } = use(UserContext);
+    const  user  = useContext(UserContext);
     return (
-        <header className="navbar">
-          <div className="container nav-inner">
-            <div className="logo">{ user.fullName.toUpperCase() }</div>
-            <ul className="nav-links">
-              <li><a href="#about">About</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#projects">Projects</a></li>
-              <li><a href="#contact">Contact</a></li>
-            </ul>
-          </div>
-        </header>
+      <header className="navbar">
+        <div className="container nav-inner">
+        <div className="logo">{ user?.fullName?.toUpperCase() ?? 'Profile' }</div>
+        <nav className="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        </div>
+      </header>
     )
 }

@@ -7,7 +7,7 @@ export const Skills = () => {
                 <article>
                   <h3>Backend Development & Tools</h3>
                   
-                  <p>PHP, CodeIgniter 4, REST APIs, JWT, Laravel Passport, cURL, JSON, XML,authentication, 
+                  <p>PHP, python, CodeIgniter 4, Django, Fastapi ,REST APIs, JWT, Laravel Passport, cURL, JSON, XML,authentication, 
                     business logic, debugging. Tools like VS Code, Cursor, Git, NetBeans, Eclipse, Linux, Windows</p>
                 </article>
                 <article>
@@ -28,7 +28,7 @@ export const Skills = () => {
                 </article>
                 <article>
                   <h3>Developer Productivity</h3>
-                  <p>AI-assisted development using ChatGPT and GitHub Copilot for faster prototyping, debugging, SQL optimization, and legacy code refactoring.</p>
+                  <p>AI-assisted development using ChatGPT , Claude code, Cursor, GitHub Copilot for faster prototyping, debugging, SQL optimization, and legacy code refactoring.</p>
                 </article>
               </div>
             </div>

@@ -1,0 +1,120 @@
+mutation SeedDatabase @transaction @auth(level: USER, insecureReason: "Seed data mutation is for internal use and can be run by any authenticated user.") {
+  user_insertMany(data: [
+    {
+      id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      displayName: "John Doe",
+      email: "john.doe@example.com",
+      createdAt: "2023-01-01T10:00:00Z"
+    },
+    {
+      id: "b1f1a011-0c1b-4d0f-9e2e-2e2e2e2e2e2e",
+      displayName: "Jane Smith",
+      email: "jane.smith@example.com",
+      createdAt: "2023-01-01T10:05:00Z"
+    }
+  ])
+  company_insertMany(data: [
+    {
+      id: "c2g2b122-1d2c-4e11-aa3f-3f3f3f3f3f3f",
+      companyName: "Tech Solutions Inc.",
+      website: "https://www.techsolutions.com",
+      industry: "Technology",
+      location: "New York",
+      notes: "Leading software development company."
+    },
+    {
+      id: "d3h3c233-2e3d-4f22-bb4e-4e4e4e4e4e4e",
+      companyName: "Global Innovations",
+      website: "https://www.globalinnovations.com",
+      industry: "Research & Development",
+      location: "San Francisco",
+      notes: "Focuses on AI and cutting-edge technologies."
+    }
+  ])
+  contact_insertMany(data: [
+    {
+      id: "e4i4d344-3f4e-4e33-cc5f-5f5f5f5f5f5f",
+      userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      companyId: "c2g2b122-1d2c-4e11-aa3f-3f3f3f3f3f3f",
+      firstName: "Alice",
+      lastName: "Johnson",
+      contactType: "Professional",
+      email: "alice.j@techsolutions.com",
+      phoneNumber: "555-1111"
+    },
+    {
+      id: "f5j5e455-4g5f-4f44-dd6e-6e6e6e6e6e6e",
+      userId: "b1f1a011-0c1b-4d0f-9e2e-2e2e2e2e2e2e",
+      companyId: "d3h3c233-2e3d-4f22-bb4e-4e4e4e4e4e4e",
+      firstName: "Bob",
+      lastName: "Williams",
+      contactType: "Networking",
+      email: "bob.w@globalinnovations.com",
+      phoneNumber: "555-2222"
+    }
+  ])
+  jobApplication_insertMany(data: [
+    {
+      id: "g6k6f566-5h6g-4a55-ee7f-7f7f7f7f7f7f",
+      userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      companyName: "Tech Solutions Inc.",
+      jobTitle: "Software Engineer",
+      applicationDate: "2023-01-15",
+      status: "Applied",
+      link: "https://www.techsolutions.com/careers/software-engineer",
+      salaryExpectation: "$120,000",
+      interviewDates: ["2023-02-01", "2023-02-08"]
+    },
+    {
+      id: "h7l7g677-6i7h-4b66-ff8e-8e8e8e8e8e8e",
+      userId: "b1f1a011-0c1b-4d0f-9e2e-2e2e2e2e2e2e",
+      companyName: "Global Innovations",
+      jobTitle: "AI Research Scientist",
+      applicationDate: "2023-01-20",
+      status: "Interviewing",
+      link: "https://www.globalinnovations.com/careers/ai-research-scientist",
+      salaryExpectation: "$150,000",
+      interviewDates: ["2023-02-10", "2023-02-17"]
+    }
+  ])
+  document_insertMany(data: [
+    {
+      id: "i8m8h788-7j8i-4c77-gg9f-9f9f9f9f9f9f",
+      userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      jobApplicationId: "g6k6f566-5h6g-4a55-ee7f-7f7f7f7f7f7f",
+      fileName: "Resume_JohnDoe.pdf",
+      fileUrl: "https://example.com/resumes/john_doe.pdf",
+      documentType: "Resume",
+      uploadedAt: "2023-01-14T18:00:00Z"
+    },
+    {
+      id: "j9n9i899-8k9j-4d88-hh0e-0e0e0e0e0e0e",
+      userId: "b1f1a011-0c1b-4d0f-9e2e-2e2e2e2e2e2e",
+      jobApplicationId: "h7l7g677-6i7h-4b66-ff8e-8e8e8e8e8e8e",
+      fileName: "CoverLetter_JaneSmith.docx",
+      fileUrl: "https://example.com/coverletters/jane_smith.docx",
+      documentType: "Cover Letter",
+      uploadedAt: "2023-01-19T17:30:00Z"
+    }
+  ])
+  careerGoal_insertMany(data: [
+    {
+      id: "k0o0j900-9l0k-4e99-ii1f-1f1f1f1f1f1f",
+      userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      goalName: "Become a Senior Software Engineer",
+      targetDate: "2025-01-01",
+      status: "In Progress",
+      description: "Focus on learning advanced software architecture and leading small projects.",
+      progressNotes: "Completed a relevant online course. Started mentoring a junior developer."
+    },
+    {
+      id: "l1p1k011-0m1l-4f00-jj2e-2e2e2e2e2e2e",
+      userId: "b1f1a011-0c1b-4d0f-9e2e-2e2e2e2e2e2e",
+      goalName: "Publish an AI research paper",
+      targetDate: "2024-12-31",
+      status: "Planning",
+      description: "Collaborate with a research team to publish a paper in a reputable AI journal.",
+      progressNotes: "Identified potential collaborators. Brainstorming research topics."
+    }
+  ])
+}

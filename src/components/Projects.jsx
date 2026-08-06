@@ -10,15 +10,15 @@ export const Projects = () => {
                     secure authentication, role-based access, and multiple payment gateway integrations.</p>
                 </article>
                 <article>
-                  <h3>Legacy App Migration</h3>
+                  <h3>Legacy App Migration (Ventuno)</h3>
                   <p>Migrated older PHP codebase into a cleaner CodeIgniter 4 architecture.</p>
                 </article>
                 <article>
-                  <h3>Kesav Medicals (Freelance)</h3>
+                  <h3>Kesav Medicals (Codegen studios)</h3>
                   <p>Developed an online medicine ordering system with backend APIs covering product listing, order management, and user workflows.</p>
                 </article>
                 <article>
-                  <h3>Pandits Online (Freelance)</h3>
+                  <h3>Pandits Online (Codegen studios)</h3>
                   <p>Developed a platform for online religious services and community engagement.
                     Implemented backend for an Android app connecting users with pandits, including APIs for bookings, user management, and notifications.
                   </p>

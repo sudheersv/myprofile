@@ -1,0 +1,57 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+}
+
+type JobApplication @table {
+  user: User!
+  companyName: String!
+  jobTitle: String!
+  applicationDate: Date!
+  status: String!
+  link: String
+  notes: String
+  salaryExpectation: String
+  interviewDates: [Date]
+}
+
+type Document @table {
+  user: User!
+  jobApplication: JobApplication
+  fileName: String!
+  fileUrl: String!
+  documentType: String!
+  description: String
+  uploadedAt: Timestamp
+}
+
+type CareerGoal @table {
+  user: User!
+  goalName: String!
+  targetDate: Date!
+  status: String!
+  description: String
+  progressNotes: String
+}
+
+type Company @table {
+  companyName: String!
+  website: String
+  industry: String
+  location: String
+  notes: String
+}
+
+type Contact @table {
+  user: User!
+  company: Company
+  firstName: String!
+  lastName: String!
+  contactType: String!
+  email: String
+  phoneNumber: String
+  linkedInProfile: String
+  notes: String
+}

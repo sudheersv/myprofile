@@ -1,0 +1,42 @@
+query ListUserJobApplications @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  jobApplications(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    companyName
+    jobTitle
+    status
+    applicationDate
+  }
+}
+
+mutation CreateCareerGoal($goalName: String!, $targetDate: Date!, $status: String!, $description: String) @auth(level: USER) {
+  careerGoal_insert(data: {
+    userId_expr: "auth.uid",
+    goalName: $goalName,
+    targetDate: $targetDate,
+    status: $status,
+    description: $description
+  })
+}
+
+query GetCompanyDetails($companyId: UUID!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  company(id: $companyId) {
+    companyName
+    website
+    industry
+    location
+    notes
+  }
+}
+
+mutation UpdateMyContactInfo($contactId: UUID!, $email: String, $phoneNumber: String, $linkedInProfile: String, $notes: String) @auth(level: USER) {
+  contact_update(
+    key: {id: $contactId},
+    data: {
+      email: $email,
+      phoneNumber: $phoneNumber,
+      linkedInProfile: $linkedInProfile,
+      notes: $notes
+    },
+    where: {userId: {eq_expr: "auth.uid"}} # Ensure the user can only update their own contacts
+  )
+}
