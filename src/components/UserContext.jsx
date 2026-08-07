@@ -1,4 +1,6 @@
 import { createContext } from "react";
+import resumePdf from "../assets/Venkata_Sudheer_Resume_fullstack_26.pdf";
+import myPic from "../assets/mypic.JPG";
 
 export const UserContext = createContext({
         fullName: "Sanivarapu Venkata Sudheer",
@@ -13,7 +15,7 @@ export const UserContext = createContext({
         gitUrlTitle : "github.com/sudheersv",
         linkedinUrl : "https://www.linkedin.com/in/sudheer-sv-233750ba/",
         linkedinUrlTile : "linkedin.com/in/sudheer-sv-233750ba/",
-        resumeUrl : "/src/assets/Venkata_Sudheer_Resume_fullstack_26.pdf",
+        resumeUrl : resumePdf,
         resumeUrlTitle : "Download Resume",
-        imageUrl : "/src/assets/mypic.JPG",
+        imageUrl : myPic,
     });
